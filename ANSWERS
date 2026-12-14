@@ -1,0 +1,26 @@
+# ANSWERS
+
+### 1. What was your approach (thought process) to tackling this project?
+- **Requirements Analysis**: Thoroughly parsed the challenge requirements from the PDF, identifying core deliverables: an order splitter API endpoint, execution date determination (trading days Mon-Fri), historic orders tracking, support for both fixed stock pricing ($100 default) and partner-supplied market pricing priority, configurable decimal places for share quantities, support for different order types (`BUY` or `SELL`), in-memory transient data storage (no persistence across restarts), RESTful conventions, and millisecond response time instrumentation.
+- **Project Structure & Tech Stack**: Initialized a robust TypeScript + Node.js + Express project with Jest and Supertest for unit/integration testing.
+- **Core Logic & Safety**: Implemented strict validation (verifying portfolio weights sum to 100%, positive total amounts, valid order types, partner user IDs), dynamic trading day scheduling, and precise floating-point allocation calculations.
+
+### 2. What assumptions did you make?
+- **Trading Days**: Weekends (Saturday and Sunday) do not execute orders; if an order is placed on a weekend, the execution date automatically rolls over to the next Monday (or next trading day).
+- **Weight Validation**: Model portfolio percentage weights must sum to 100% (with a 0.01 tolerance for floating-point precision).
+- **Transient Storage**: Data is kept in an in-memory array (`historicOrders`), which resets upon application restart as requested.
+
+### 3. What challenges did you face when creating your solution?
+- Parsing the technical challenge PDF directly in a headless chat environment without built-in PDF extractors, which was solved by writing custom inspection scripts.
+- Ensuring robust floating-point handling when dividing investment amounts across various weights and share prices while rounding to partner-configured decimal precision.
+
+### 4. If you were to migrate your code from its current standalone format to a fully functional production environment, what are some changes and controls you would put in place (e.g. security controls)?
+- **Persistence & Database**: Replace in-memory storage with a robust transactional database (e.g., PostgreSQL with Prisma or TypeORM) and Redis for caching/rate-limiting.
+- **Authentication & Authorization**: Implement OAuth2 / JWT authentication, API keys, and partner scope verification.
+- **Input Validation & Sanitization**: Add comprehensive request schema validation using libraries like `zod` or `joi`.
+- **Observability & Logging**: Integrate structured logging (e.g., Winston / Pino) and APM monitoring (e.g., Datadog, Prometheus/Grafana) instead of console logs.
+- **Infrastructure & Scaling**: Deploy via containerization (Docker) behind an API Gateway with DDoS protection, HTTPS/TLS encryption, and horizontal auto-scaling (Kubernetes / ECS).
+
+### 5. If you’ve used LLMs to solve the challenge, describe how and where you’ve used it and how did it help you in tackling the challenge?
+- **Document Ingestion**: Used LLM capability to parse and extract the exact functional and technical requirements from the technical challenge PDF.
+- **Boilerplate & Test Generation**: Generated the initial TypeScript Express setup, validation helpers, and comprehensive Jest/Supertest test suites rapidly, ensuring high code quality and test coverage.
